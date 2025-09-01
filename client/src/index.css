@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(33, 100%, 96%);
+  --foreground: hsl(20, 14%, 8%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14%, 8%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14%, 8%);
+  --primary: hsl(158, 64%, 37%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(43, 96%, 56%);
+  --secondary-foreground: hsl(26, 83%, 14%);
+  --muted: hsl(33, 100%, 92%);
+  --muted-foreground: hsl(25, 5%, 45%);
+  --accent: hsl(262, 83%, 58%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(25, 5%, 89%);
+  --input: hsl(25, 5%, 89%);
+  --ring: hsl(158, 64%, 37%);
+  --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(180, 6.6667%, 97.0588%);
+  --sidebar-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(211.5789, 51.3514%, 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-border: hsl(205.0000, 25.0000%, 90.5882%);
+  --sidebar-ring: hsl(202.8169, 89.1213%, 53.1373%);
+  --font-sans: 'Open Sans', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Courier New', monospace;
+  --font-pixel: 'Press Start 2P', cursive;
+  --radius: 0.375rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(200, 6.6667%, 91.1765%);
+  --card: hsl(228, 9.8039%, 10%);
+  --card-foreground: hsl(0, 0%, 85.0980%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(200, 6.6667%, 91.1765%);
+  --primary: hsl(158, 64%, 37%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(43, 96%, 56%);
+  --secondary-foreground: hsl(26, 83%, 14%);
+  --muted: hsl(0, 0%, 9.4118%);
+  --muted-foreground: hsl(210, 3.3898%, 46.2745%);
+  --accent: hsl(262, 83%, 58%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(210, 5.2632%, 14.9020%);
+  --input: hsl(207.6923, 27.6596%, 18.4314%);
+  --ring: hsl(158, 64%, 37%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Custom pixel art styling */
+.pixel-border {
+  border: 4px solid;
+  border-image: url("data:image/svg+xml;charset=utf-8,%3csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m0,0h8v8h-8zm92,0h8v8h-8zm0,92h8v8h-8zm-92,0h8v8h-8z' fill='%23374151'/%3e%3c/svg%3e") 4;
+}
+
+.pixel-box {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', cursive;
+}
+
+@keyframes pixel-bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes character-walk {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(2px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes chat-bubble {
+  0% { transform: scale(0) translateY(10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.animate-pixel-bounce {
+  animation: pixel-bounce 0.6s ease-in-out infinite;
+}
+
+.animate-character-walk {
+  animation: character-walk 1s ease-in-out infinite;
+}
+
+.animate-chat-bubble {
+  animation: chat-bubble 0.3s ease-out;
+}
+
+/* Game canvas styling */
+.game-canvas {
+  background: linear-gradient(45deg, #22c55e 25%, transparent 25%), 
+              linear-gradient(-45deg, #22c55e 25%, transparent 25%), 
+              linear-gradient(45deg, transparent 75%, #22c55e 75%), 
+              linear-gradient(-45deg, transparent 75%, #22c55e 75%);
+  background-size: 32px 32px;
+  background-position: 0 0, 0 16px, 16px -16px, -16px 0px;
+  background-color: #86efac;
+}
+
+/* Character sprites */
+.character-sprite {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(to bottom, var(--accent) 0%, #5b21b6 100%);
+  border: 2px solid #1f2937;
+  position: relative;
+  image-rendering: pixelated;
+}
+
+.character-sprite::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  width: 6px;
+  height: 6px;
+  background: #fbbf24;
+  border: 1px solid #92400e;
+}
+
+.character-sprite::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 6px;
+  width: 8px;
+  height: 2px;
+  background: #1f2937;
+}
